@@ -1,0 +1,289 @@
+package.json
+"scripts": {
+"dev": "vite",
+"build": "vite build",
+"preview": "vite preview"
+},
+"dependencies": {
+"react": "18.2.0",
+"react-dom": "18.2.0",
+"react-router-dom": "6.14.1"
+},
+"devDependencies": {
+"autoprefixer": "10.4.14",
+"postcss": "8.4.24",
+"tailwindcss": "3.5.5",
+"vite": "5.0.0"
+}
+}
+
+vite.config.js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+
+export default defineConfig({
+plugins: [react()],
+})
+
+tailwind.config.js
+export default {
+content: [
+'./index.html',
+'./src/**/*.{js,jsx,ts,tsx}'
+],
+theme: {
+extend: {},
+},
+plugins: [],
+}
+
+postcss.config.js
+export default {
+plugins: {
+tailwindcss: {},
+autoprefixer: {},
+}
+}
+
+index.html
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Horizon Initiative</title>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
+
+
+src/main.jsx
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import App from './App'
+import './styles/main.css'
+
+
+createRoot(document.getElementById('root')).render(
+<React.StrictMode>
+<BrowserRouter>
+<App />
+</BrowserRouter>
+</React.StrictMode>
+)
+
+src/App.jsx
+import React from 'react'
+import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import Home from './pages/Home'
+import About from './pages/About'
+import Donate from './pages/Donate'
+
+
+export default function App(){
+return (
+<div className="flex flex-col min-h-screen text-gray-800">
+<Navbar />
+<main className="flex-grow">
+<Routes>
+<Route path="/" element={<Home/>} />
+<Route path="/about" element={<About/>} />
+<Route path="/donate" element={<Donate/>} />
+</Routes>
+</main>
+<Footer />
+</div>
+)
+}
+
+src/styles/main.css 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Small custom styles */
+.chat-box {
+max-height: 420px;
+overflow-y: auto;
+}
+
+
+src/components/Navbar.jsx
+import React from 'react'
+import { Link, NavLink } from 'react-router-dom'
+
+
+export default function Navbar(){
+return (
+<header className="bg-white shadow">
+<div className="container mx-auto flex items-center justify-between p-4">
+<Link to="/" className="font-bold text-xl">NewHorizonInitiative</Link>
+<nav className="space-x-4">
+<NavLink to="/" className={({isActive})=> isActive? 'text-blue-600':'hover:text-blue-600'}>Home</NavLink>
+<NavLink to="/about" className={({isActive})=> isActive? 'text-blue-600':'hover:text-blue-600'}>About</NavLink>
+<NavLink to="/donate" className={({isActive})=> isActive? 'text-blue-600 font-semibold':'hover:text-blue-600'}>Donate</NavLink>
+</nav>
+</div>
+</header>
+)
+}
+
+src/components/Footer.jsx 
+import React from 'react'
+
+
+export default function Footer(){
+return (
+<footer className="bg-gray-100 mt-12">
+<div className="container mx-auto p-6 text-sm text-center">
+© {new Date().getFullYear()} New Horizon Initiative — Building stronger futures. All rights reserved.
+</div>
+</footer>
+)
+}
+
+
+src/pages/Home.jsx 
+import React from 'react'
+import { Link } from 'react-router-dom'
+
+
+export default function Home(){
+return (
+<section className="container mx-auto p-6">
+<div className="grid md:grid-cols-2 gap-8 items-center">
+<div>
+<h1 className="text-4xl font-extrabold mb-4">New Horizon Initiative</h1>
+<p className="mb-6">We connect communities to resources that create lasting opportunity. Your donation fuels education, healthcare, and community projects.</p>
+<Link to="/donate" className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg">Donate Now (Start Chat)</Link>
+</div>
+<div className="bg-gray-50 p-6 rounded-lg shadow">
+<h3 className="font-semibold mb-2">Impact snapshot</h3>
+<ul className="list-disc pl-5 space-y-2">
+<li>1,200 children reached with education programs</li>
+<li>500 families received emergency support</li>
+<li>Community clinics supported</li>
+</ul>
+</div>
+</div>
+
+
+<div className="mt-12 grid md:grid-cols-3 gap-6">
+<div className="p-6 bg-white rounded-lg shadow">
+<h4 className="font-semibold mb-2">Our Mission</h4>
+<p>Create sustainable opportunities for underserved communities.</p>
+</div>
+<div className="p-6 bg-white rounded-lg shadow">
+<h4 className="font-semibold mb-2">Get Involved</h4>
+<p>Volunteer, donate, or spread the word — every action counts.</p>
+</div>
+<div className="p-6 bg-white rounded-lg shadow">
+<h4 className="font-semibold mb-2">Transparency</h4>
+<p>We publish impact reports and financial summaries annually.</p>
+</div>
+</div>
+</section>
+)
+}
+
+src/pages/About.jsx 
+import React from 'react'
+
+
+export default function About(){
+return (
+<section className="container mx-auto p-6">
+<h2 className="text-2xl font-bold mb-4">About New Horizon Initiative</h2>
+<p className="mb-4">New Horizon Initiative works to uplift communities through education, health, and local enterprise support. Founded by community leaders, we focus on measurable, long-term impact.</p>
+<h3 className="font-semibold">Core values</h3>
+<ul className="list-disc pl-5 mt-2">
+<li>Integrity</li>
+<li>Community-led solutions</li>
+<li>Sustainability</li>
+</ul>
+</section>
+)
+}
+
+src/pages/Donate.jsx 
+if(boxRef.current){
+boxRef.current.scrollTop = boxRef.current.scrollHeight
+}
+},[messages, openChat])
+
+
+function sendMessage(){
+if(!input.trim()) return
+const newMsg = {id: Date.now(), author:'user', text: input}
+setMessages(prev=>[...prev, newMsg])
+setInput('')
+
+
+// Simulated agent reply and payment link trigger
+setTimeout(()=>{
+setMessages(prev=>[...prev, {id:Date.now()+1, author:'agent', text: 'Thanks — I can send a secure payment link. Type AMOUNT (e.g. $25) or say "link" to get a sample payment link.'}])
+},600)
+}
+
+
+return (
+<section className="container mx-auto p-6">
+<div className="max-w-3xl mx-auto">
+<h2 className="text-2xl font-bold mb-4">Donate to New Horizon Initiative</h2>
+<p className="mb-4">We use a live chat to help donors choose a secure payment option. Start a chat with our team and they will provide a payment link inside the chat.</p>
+
+
+<div className="bg-white rounded-lg shadow p-6">
+<h3 className="font-semibold mb-3">Donation options</h3>
+<ul className="list-disc pl-5 mb-4">
+<li>One-time donation</li>
+<li>Monthly contribution</li>
+<li>Fund a specific project</li>
+</ul>
+
+
+<button onClick={()=>setOpenChat(true)} className="bg-green-600 text-white px-5 py-2 rounded">Start Live Chat</button>
+
+
+{openChat && (
+<div className="mt-6 border rounded-lg p-4">
+<div className="chat-box mb-3" ref={boxRef} style={{maxHeight:420, overflowY:'auto'}}>
+{messages.map(m=> (
+<div key={m.id} className={`mb-3 ${m.author==='agent'? 'text-left':'text-right'}`}>
+<div className={`inline-block p-3 rounded-lg ${m.author==='agent'? 'bg-gray-100':'bg-blue-600 text-white'}`}>
+<div className="text-sm">{m.text}</div>
+</div>
+</div>
+))}
+</div>
+
+
+<div className="flex gap-2">
+<input value={input} onChange={(e)=>setInput(e.target.value)} onKeyDown={(e)=> e.key==='Enter' && sendMessage()} className="flex-1 border p-2 rounded" placeholder="Type a message..." />
+<button onClick={sendMessage} className="bg-blue-600 text-white px-4 rounded">Send</button>
+<button onClick={()=>{
+// Simulated 'send payment link' button — in real app, agent would do this from backend
+setMessages(prev=>[...prev, {id:Date.now()+3, author:'agent', text: 'Secure payment link: https://payments.example.com/newhorizon?amount=25 (sample link)'}])
+}} className="bg-gray-200 px-3 rounded">Send Sample Link</button>
+</div>
+
+
+<div className="mt-3 text-xs text-gray-500">Note: This is a frontend-only prototype. Real payment links must be generated by a secure backend (Stripe/PayPal) and created per-session.</div>
+</div>
+)}
+
+
+</div>
+</div>
+</section>
+)
+}
+
